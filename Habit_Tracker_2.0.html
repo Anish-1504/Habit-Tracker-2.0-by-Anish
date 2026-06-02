@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitZAP! – Anish Patil</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ═══════════ THEME TOKENS ═══════════ */
+:root{
+  --bg1:#0d0d1a; --bg2:#12122a;
+  --panel:#1a1a35; --panel2:#222244;
+  --border:#4a4a8a; --border-glow:#7c7cff;
+  --accent1:#FFE033; --accent2:#E8304A;
+  --accent3:#2D6BFF; --accent4:#2DBF6A;
+  --accent5:#FF7A1A; --accent6:#9B5CF6;
+  --text:#e8e8ff; --text2:#a0a0cc;
+  --card:#1e1e3c; --card2:#252550;
+  --glow:0 0 12px rgba(124,124,255,.5);
+  --glow2:0 0 20px rgba(124,124,255,.35);
+  --sh:3px 3px 0 rgba(0,0,0,.6);
+  --radius:10px;
+  --char-color:#7c7cff;
+}
+
+/* ═══════════ THEME VARIANTS ═══════════ */
+body.theme-naruto{
+  --bg1:#0a0500; --bg2:#1a0d00;
+  --panel:#1f1200; --panel2:#2a1800;
+  --border:#8a5a00; --border-glow:#FFB800;
+  --accent1:#FFB800; --accent2:#FF4400;
+  --accent3:#FF6600; --accent4:#ff9900;
+  --accent5:#cc3300; --accent6:#ff7700;
+  --text:#fff4cc; --text2:#cc9944;
+  --card:#221500; --card2:#2e1d00;
+  --glow:0 0 14px rgba(255,184,0,.5);
+  --glow2:0 0 22px rgba(255,100,0,.4);
+  --char-color:#FFB800;
+}
+body.theme-demonslayer{
+  --bg1:#05000f; --bg2:#0a0020;
+  --panel:#0d0025; --panel2:#120030;
+  --border:#7a0060; --border-glow:#ff00aa;
+  --accent1:#ff00aa; --accent2:#cc0088;
+  --accent3:#7700ff; --accent4:#00ffcc;
+  --accent5:#ff3366; --accent6:#aa00ff;
+  --text:#ffe8ff; --text2:#cc88cc;
+  --card:#0e0028; --card2:#160035;
+  --glow:0 0 14px rgba(255,0,170,.5);
+  --glow2:0 0 22px rgba(170,0,255,.4);
+  --char-color:#ff00aa;
+}
+body.theme-opm{
+  --bg1:#000005; --bg2:#050010;
+  --panel:#07000f; --panel2:#0d0018;
+  --border:#3a00aa; --border-glow:#8800ff;
+  --accent1:#ccaaff; --accent2:#ff2200;
+  --accent3:#8800ff; --accent4:#00ddff;
+  --accent5:#ff6600; --accent6:#aa66ff;
+  --text:#eeeeff; --text2:#9999cc;
+  --card:#0a0015; --card2:#11001e;
+  --glow:0 0 14px rgba(136,0,255,.5);
+  --glow2:0 0 22px rgba(204,170,255,.3);
+  --char-color:#ccaaff;
+}
+body.theme-sakura{
+  --bg1:#0f000a; --bg2:#1a0012;
+  --panel:#20001a; --panel2:#280020;
+  --border:#aa2266; --border-glow:#ff66bb;
+  --accent1:#ff66bb; --accent2:#ff3388;
+  --accent3:#cc0077; --accent4:#ffaacc;
+  --accent5:#ff99cc; --accent6:#cc44aa;
+  --text:#ffe8f4; --text2:#cc88aa;
+  --card:#1a000f; --card2:#220018;
+  --glow:0 0 14px rgba(255,102,187,.5);
+  --glow2:0 0 22px rgba(255,51,136,.35);
+  --char-color:#ff66bb;
+}
+body.theme-rem{
+  --bg1:#00080f; --bg2:#000f1a;
+  --panel:#00101f; --panel2:#001525;
+  --border:#005588; --border-glow:#00aaff;
+  --accent1:#00aaff; --accent2:#0066cc;
+  --accent3:#00ddff; --accent4:#88ddff;
+  --accent5:#0044aa; --accent6:#55bbff;
+  --text:#ccf0ff; --text2:#7799bb;
+  --card:#000d18; --card2:#001220;
+  --glow:0 0 14px rgba(0,170,255,.5);
+  --glow2:0 0 22px rgba(0,221,255,.3);
+  --char-color:#00aaff;
+}
+body.theme-zenitsu{
+  --bg1:#04040a; --bg2:#080812;
+  --panel:#0c0c18; --panel2:#101020;
+  --border:#555500; --border-glow:#dddd00;
+  --accent1:#ffff00; --accent2:#ddaa00;
+  --accent3:#aabb00; --accent4:#00dd88;
+  --accent5:#ff8800; --accent6:#cccc00;
+  --text:#fffff0; --text2:#aaaa55;
+  --card:#0a0a14; --card2:#111120;
+  --glow:0 0 14px rgba(255,255,0,.45);
+  --glow2:0 0 22px rgba(220,200,0,.35);
+  --char-color:#ffff00;
+}
+
+/* ═══════════ LIGHT MODE OVERRIDES ═══════════ */
+body.light-mode{
+  --bg1:#fffef0; --bg2:#f5f5e0;
+  --panel:#FFE033; --panel2:#fff8cc;
+  --border:#1a1a1a; --border-glow:#E8304A;
+  --accent1:#E8304A; --accent2:#1a1a1a;
+  --accent3:#2D6BFF; --accent4:#2DBF6A;
+  --accent5:#FF7A1A; --accent6:#9B5CF6;
+  --text:#1a1a1a; --text2:#444444;
+  --card:#ffffff; --card2:#fffde8;
+  --glow:3px 3px 0 #1a1a1a;
+  --glow2:4px 4px 0 #1a1a1a;
+  --char-color:#E8304A;
+}
+body.light-mode.theme-naruto{
+  --bg1:#fffbe8; --bg2:#fff3cc;
+  --panel:#FFB800; --panel2:#ffe88a;
+  --border:#1a0a00; --border-glow:#FF4400;
+  --accent1:#FF4400; --accent2:#FFB800;
+  --text:#1a0800; --text2:#5a3000;
+  --card:#fff8e0; --card2:#fff0c0;
+  --glow:3px 3px 0 #1a0a00; --glow2:4px 4px 0 #1a0a00;
+}
+body.light-mode.theme-demonslayer{
+  --bg1:#fff0f8; --bg2:#ffe0f0;
+  --panel:#ff66bb; --panel2:#ffccee;
+  --border:#1a001a; --border-glow:#cc0088;
+  --accent1:#cc0088; --accent2:#7700ff;
+  --text:#1a001a; --text2:#550033;
+  --card:#fff5fb; --card2:#ffe8f4;
+  --glow:3px 3px 0 #1a001a; --glow2:4px 4px 0 #1a001a;
+}
+body.light-mode.theme-zenitsu{
+  --bg1:#fffff0; --bg2:#ffffd0;
+  --panel:#FFD700; --panel2:#fffaaa;
+  --border:#1a1a00; --border-glow:#cc8800;
+  --accent1:#cc8800; --accent2:#FF6600;
+  --text:#1a1a00; --text2:#555500;
+  --card:#fffff8; --card2:#fffde0;
+  --glow:3px 3px 0 #1a1a00; --glow2:4px 4px 0 #1a1a00;
+}
+body.light-mode.theme-opm{
+  --bg1:#f5f0ff; --bg2:#ece0ff;
+  --panel:#ccaaff; --panel2:#e8d8ff;
+  --border:#0a0020; --border-glow:#5500cc;
+  --accent1:#5500cc; --accent2:#ff2200;
+  --text:#0a0020; --text2:#220044;
+  --card:#faf5ff; --card2:#f0e8ff;
+  --glow:3px 3px 0 #0a0020; --glow2:4px 4px 0 #0a0020;
+}
+body.light-mode.theme-sakura{
+  --bg1:#fff5fa; --bg2:#ffe8f4;
+  --panel:#ff88bb; --panel2:#ffccdd;
+  --border:#1a0010; --border-glow:#cc0055;
+  --accent1:#cc0055; --accent2:#ff3388;
+  --text:#1a0010; --text2:#550033;
+  --card:#fff8fc; --card2:#ffe8f4;
+  --glow:3px 3px 0 #1a0010; --glow2:4px 4px 0 #1a0010;
+}
+body.light-mode.theme-rem{
+  --bg1:#f0f8ff; --bg2:#ddf0ff;
+  --panel:#88ccff; --panel2:#cce8ff;
+  --border:#00101a; --border-glow:#0055aa;
+  --accent1:#0055aa; --accent2:#0033cc;
+  --text:#00101a; --text2:#003355;
+  --card:#f5fbff; --card2:#e8f4ff;
+  --glow:3px 3px 0 #00101a; --glow2:4px 4px 0 #00101a;
+}
+
+/* Light mode specific tweaks */
+body.light-mode #bgCanvas{opacity:.12}
+body.light-mode .tw{box-shadow:var(--glow2)!important}
+body.light-mode .chart-card{box-shadow:var(--glow)!important}
+body.light-mode .notes-box{box-shadow:var(--glow)!important}
+body.light-mode header{box-shadow:0 4px 0 var(--border)!important;backdrop-filter:none}
+body.light-mode .cbc label::after{background:var(--card);border-color:var(--border)}
+body.light-mode .cbc input[type=checkbox]:checked + label::after{background:var(--accent4);color:#fff}
+body.light-mode .streak-td{text-shadow:none}
+body.light-mode .sec-title{text-shadow:none}
+body.light-mode .logo{text-shadow:3px 3px 0 var(--accent2)!important}
+body.light-mode .header-mid{text-shadow:none!important}
+body.light-mode .chart-hd{text-shadow:none}
+body.light-mode .btn{box-shadow:var(--glow)!important}
+body.light-mode .btn:hover{box-shadow:var(--glow2)!important}
+body.light-mode .sdot{background:#ddd}
+body.light-mode .sdot.on{background:var(--accent3);box-shadow:2px 2px 0 var(--border)}
+body.light-mode .row-extra{background:#eef0ff!important}
+body.light-mode .row-extra .col-h{background:#eef0ff!important}
+
+/* ── Dark/Light toggle button ── */
+#modeToggle{
+  display:flex;align-items:center;gap:7px;
+  font-family:'Bangers',cursive;font-size:13px;letter-spacing:1px;
+  border:2px solid var(--border);border-radius:20px;
+  padding:5px 13px;cursor:pointer;
+  background:var(--card2);color:var(--text);
+  box-shadow:var(--glow);
+  transition:background .25s,color .25s,box-shadow .2s,border-color .2s;
+  white-space:nowrap;
+}
+#modeToggle:hover{border-color:var(--border-glow)}
+#modeToggle .toggle-track{
+  width:34px;height:18px;border-radius:9px;
+  background:var(--border);border:1.5px solid var(--border-glow);
+  position:relative;transition:background .25s;flex-shrink:0;
+}
+#modeToggle .toggle-thumb{
+  position:absolute;top:1px;left:1px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--accent1);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 4px var(--accent1);
+}
+body.light-mode #modeToggle .toggle-thumb{transform:translateX(16px)}
+body.light-mode #modeToggle .toggle-track{background:var(--accent1)}
+
+/* ═══════════ BASE RESET ═══════════ */
+*{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:var(--border) var(--bg2)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+body{
+  font-family:'Comic Neue',cursive;
+  color:var(--text);
+  background:var(--bg1);
+  min-height:100vh;
+  transition:background .4s,color .4s;
+  overflow-x:hidden;
+}
+
+/* ═══════════ ANIMATED BG PARTICLES ═══════════ */
+#bgCanvas{
+  position:fixed;inset:0;pointer-events:none;
+  z-index:0;opacity:.35;
+}
+
+/* ═══════════ CHARACTER WIDGET ═══════════ */
+#charWidget{
+  position:fixed;right:0;bottom:0;
+  width:clamp(90px,12vw,150px);
+  z-index:50;pointer-events:none;
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+}
+#charWidget svg{width:100%;height:auto;filter:drop-shadow(0 0 10px var(--char-color))}
+#charWidget .speech-bubble{
+  position:absolute;top:-44px;left:50%;transform:translateX(-60%);
+  background:var(--panel);border:2px solid var(--border-glow);
+  border-radius:12px 12px 12px 2px;
+  font-family:'Bangers',cursive;font-size:11px;letter-spacing:.5px;
+  color:var(--border-glow);padding:5px 10px;white-space:nowrap;
+  box-shadow:var(--glow);opacity:0;
+  transition:opacity .3s;pointer-events:none;
+}
+#charWidget.speak .speech-bubble{opacity:1}
+
+/* ═══════════ THEME PICKER PANEL ═══════════ */
+#themePicker{
+  position:fixed;left:-280px;top:50%;transform:translateY(-50%);
+  width:270px;
+  background:var(--panel);border:2px solid var(--border);
+  border-left:none;border-radius:0 var(--radius) var(--radius) 0;
+  box-shadow:var(--glow2);z-index:300;
+  transition:left .35s cubic-bezier(.34,1.2,.64,1);
+  padding:16px 14px;
+}
+#themePicker.open{left:0}
+#themeTab{
+  position:fixed;left:0;top:50%;transform:translateY(-50%);
+  background:var(--panel2);border:2px solid var(--border);
+  border-left:none;border-radius:0 8px 8px 0;
+  writing-mode:vertical-rl;text-orientation:mixed;
+  font-family:'Bangers',cursive;font-size:13px;letter-spacing:2px;
+  color:var(--accent1);padding:12px 6px;cursor:pointer;
+  box-shadow:var(--glow);z-index:301;
+  transition:background .2s;
+}
+#themeTab:hover{background:var(--card2)}
+.picker-title{
+  font-family:'Bangers',cursive;font-size:18px;letter-spacing:2px;
+  color:var(--accent1);margin-bottom:12px;
+  text-shadow:0 0 8px var(--accent1);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.close-picker{
+  background:none;border:none;color:var(--text2);
+  font-size:18px;cursor:pointer;line-height:1;
+}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-btn{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:var(--card);border:2px solid var(--border);
+  border-radius:8px;padding:10px 6px;cursor:pointer;
+  transition:border-color .2s,box-shadow .2s,transform .1s;
+  color:var(--text);
+}
+.theme-btn:hover{border-color:var(--border-glow);box-shadow:var(--glow);transform:scale(1.03)}
+.theme-btn.active{border-color:var(--accent1);box-shadow:0 0 14px var(--accent1)}
+.theme-btn svg{width:48px;height:48px}
+.theme-btn span{font-family:'Bangers',cursive;font-size:11px;letter-spacing:1px;text-align:center;line-height:1.2}
+
+/* ═══════════ HEADER ═══════════ */
+header{
+  background:var(--panel);
+  border-bottom:2px solid var(--border);
+  padding:12px 20px 12px 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;
+  box-shadow:0 2px 0 var(--border),var(--glow2);
+  position:sticky;top:0;z-index:200;
+  backdrop-filter:blur(8px);
+}
+.logo{
+  font-family:'Bangers',cursive;
+  font-size:clamp(20px,4.5vw,32px);
+  letter-spacing:2px;
+  text-shadow:2px 2px 0 var(--accent2),0 0 12px var(--accent1);
+  line-height:1;color:var(--accent1);
+}
+.logo span{color:var(--accent2)}
+.header-mid{
+  font-family:'Bangers',cursive;
+  font-size:clamp(13px,2.5vw,18px);
+  letter-spacing:2px;color:var(--accent1);
+  text-shadow:0 0 8px var(--accent1);
+}
+.credit{
+  font-family:'Bangers',cursive;font-size:11px;
+  background:var(--card2);color:var(--accent1);
+  border:1px solid var(--border);
+  padding:3px 10px;border-radius:4px;
+  letter-spacing:1px;white-space:nowrap;
+  box-shadow:var(--glow);
+}
+
+/* ═══════════ SAVE TOAST ═══════════ */
+#saveIndicator{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  font-family:'Bangers',cursive;font-size:14px;letter-spacing:1px;
+  background:var(--accent4);color:#000;
+  border:2px solid var(--border);border-radius:8px;
+  padding:6px 18px;box-shadow:var(--glow2);
+  opacity:0;transition:opacity .3s;
+  z-index:9998;pointer-events:none;
+}
+#saveIndicator.show{opacity:1}
+
+/* ═══════════ PDF OVERLAY ═══════════ */
+#pdfOverlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.82);
+  z-index:10000;
+  flex-direction:column;align-items:center;justify-content:center;gap:16px;
+}
+#pdfOverlay.show{display:flex}
+.pdf-box{
+  background:var(--panel);border:3px solid var(--border-glow);
+  border-radius:16px;padding:30px 40px;text-align:center;
+  box-shadow:0 0 40px var(--border-glow);
+  font-family:'Bangers',cursive;
+}
+.pdf-box h2{font-size:26px;letter-spacing:2px;margin-bottom:8px;color:var(--accent1)}
+.pdf-box p{font-family:'Comic Neue',cursive;font-size:13px;color:var(--text2);margin-bottom:16px}
+.pdf-spinner{
+  width:44px;height:44px;border:4px solid var(--border);
+  border-top-color:var(--accent1);border-radius:50%;
+  animation:spin .8s linear infinite;margin:0 auto;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══════════ CONTROLS ═══════════ */
+.controls{
+  background:var(--panel2);border-bottom:2px solid var(--border);
+  padding:10px 18px 10px 56px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  position:relative;z-index:100;
+}
+.controls label{
+  font-family:'Bangers',cursive;font-size:14px;
+  color:var(--text2);letter-spacing:1px;
+}
+.controls select,.controls input[type=number]{
+  font-family:'Comic Neue',cursive;font-weight:700;font-size:13px;
+  border:2px solid var(--border);border-radius:6px;
+  padding:5px 8px;background:var(--card);color:var(--text);
+  box-shadow:var(--glow);cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .2s;
+}
+.controls select:focus,.controls input[type=number]:focus{
+  border-color:var(--border-glow);outline:none;
+}
+.controls input[type=number]{width:76px}
+.btn{
+  font-family:'Bangers',cursive;letter-spacing:1px;font-size:13px;
+  border:2px solid var(--border);border-radius:8px;
+  padding:6px 13px;cursor:pointer;
+  box-shadow:var(--glow);
+  transition:transform .1s,box-shadow .2s,border-color .2s;
+  white-space:nowrap;display:inline-flex;align-items:center;gap:4px;
+}
+.btn:hover{border-color:var(--border-glow);box-shadow:0 0 14px var(--border-glow)}
+.btn:active{transform:translate(1px,1px);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-y{background:var(--card2);color:var(--accent1)}
+.btn-r{background:var(--card2);color:var(--accent2)}
+.btn-g{background:var(--card2);color:var(--accent4)}
+.btn-o{background:var(--card2);color:var(--accent5)}
+.btn-b{background:var(--card2);color:var(--accent3)}
+.btn-p{background:var(--card2);color:var(--accent6)}
+
+/* ═══════════ MAIN ═══════════ */
+main{
+  padding:18px 18px 18px 56px;
+  max-width:1700px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.sec-title{
+  font-family:'Bangers',cursive;
+  font-size:clamp(15px,3vw,20px);
+  letter-spacing:2px;
+  color:var(--accent1);
+  display:inline-flex;align-items:center;gap:6px;
+  margin-bottom:10px;
+  text-shadow:0 0 8px var(--accent1);
+  border-bottom:2px solid var(--border);
+  padding-bottom:4px;
+}
+
+/* ═══════════ TABLE WRAP ═══════════ */
+.tw{
+  overflow-x:auto;border:2px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--glow2);
+  background:var(--card);margin-bottom:20px;
+  transition:border-color .3s;
+}
+.tw:hover{border-color:var(--border-glow)}
+table{border-collapse:collapse;min-width:860px;width:100%}
+th,td{border:1px solid var(--border);text-align:center;padding:0;height:34px;min-width:26px}
+
+.col-h{
+  text-align:left;min-width:150px;max-width:210px;
+  padding:0 6px;position:sticky;left:0;
+  background:var(--card);z-index:2;
+  border-right:2px solid var(--border);
+}
+thead th{
+  background:var(--panel);color:var(--accent1);
+  font-family:'Bangers',cursive;font-size:11px;letter-spacing:1px;
+  padding:5px 3px;position:sticky;top:0;
+  text-shadow:0 0 6px var(--accent1);
+}
+thead .col-h{background:var(--panel);z-index:3}
+
+tbody tr:nth-child(odd)  .col-h{background:var(--card)}
+tbody tr:nth-child(even) .col-h{background:var(--card2)}
+tbody tr:nth-child(even){background:var(--card2)}
+.row-extra .col-h{background:#0e0e25!important}
+.row-extra{background:#0e0e25}
+
+.rnum{
+  font-family:'Bangers',cursive;font-size:11px;color:var(--text2);
+  min-width:22px;width:22px;background:var(--panel2);
+  border-right:1px solid var(--border);
+}
+.habit-input{
+  width:100%;border:none;background:transparent;
+  font-family:'Comic Neue',cursive;font-weight:700;font-size:12px;
+  color:var(--text);outline:none;padding:2px 0;
+}
+.habit-input::placeholder{color:var(--text2);font-weight:400;opacity:.6}
+
+/* Checkbox */
+.cbc{padding:0}
+.cbc input[type=checkbox]{display:none}
+.cbc label{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:34px;cursor:pointer;
+  transition:background .15s;
+}
+.cbc label::after{
+  content:'';display:block;
+  width:13px;height:13px;
+  border:2px solid var(--border);border-radius:3px;
+  background:transparent;
+  transition:all .1s;
+}
+.cbc input[type=checkbox]:checked + label{background:rgba(45,191,106,.15)}
+.cbc input[type=checkbox]:checked + label::after{
+  content:'✓';font-size:10px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent4);color:#000;border-color:var(--accent4);
+  box-shadow:0 0 6px var(--accent4);
+}
+
+.streak-td{
+  font-family:'Bangers',cursive;font-size:12px;
+  min-width:38px;background:var(--panel);
+  border-left:1px dashed var(--border);color:var(--accent5);
+  text-shadow:0 0 6px var(--accent5);
+}
+.del-btn{
+  background:none;border:none;color:var(--accent2);
+  font-size:13px;cursor:pointer;padding:0 3px;font-weight:900;
+  opacity:.7;
+}
+.del-btn:hover{opacity:1}
+
+/* Add row bar */
+.add-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;background:var(--panel2);
+  border-top:1px dashed var(--border);flex-wrap:wrap;
+}
+.add-bar input{
+  flex:1;min-width:140px;
+  font-family:'Comic Neue',cursive;font-weight:700;font-size:12px;
+  border:2px solid var(--border);border-radius:6px;
+  padding:5px 10px;background:var(--card);color:var(--text);outline:none;
+}
+.add-bar input:focus{border-color:var(--border-glow)}
+
+/* Sleep dots */
+.sdot{
+  width:10px;height:10px;border-radius:50%;
+  margin:auto;cursor:pointer;
+  border:2px solid var(--border);
+  transition:background .15s,transform .15s,box-shadow .15s;
+  background:var(--panel2);
+}
+.sdot.on{
+  background:var(--accent3);transform:scale(1.35);
+  box-shadow:0 0 8px var(--accent3),0 0 16px var(--border-glow);
+  border-color:var(--border-glow);
+}
+
+/* Notes */
+.notes-box{
+  border:2px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--glow);background:var(--card);
+  padding:14px;margin-bottom:20px;
+  transition:border-color .3s;
+}
+.notes-box:hover{border-color:var(--border-glow)}
+.notes-box textarea{
+  width:100%;min-height:76px;
+  border:1px dashed var(--border);border-radius:6px;
+  font-family:'Comic Neue',cursive;font-size:13px;
+  padding:8px;background:transparent;resize:vertical;
+  outline:none;color:var(--text);
+}
+
+/* Charts */
+.charts-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:14px;margin-bottom:20px;
+}
+.chart-card{
+  border:2px solid var(--border);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--glow);overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.chart-card:hover{border-color:var(--border-glow);box-shadow:var(--glow2)}
+.chart-hd{
+  background:var(--panel);color:var(--accent1);
+  font-family:'Bangers',cursive;font-size:12px;letter-spacing:1px;
+  padding:5px 10px;display:flex;justify-content:space-between;
+  text-shadow:0 0 6px var(--accent1);
+}
+.chart-card canvas{display:block;width:100%!important}
+
+/* POW */
+.pow{
+  position:fixed;pointer-events:none;
+  font-family:'Bangers',cursive;font-size:28px;
+  color:var(--accent1);
+  text-shadow:2px 2px 0 var(--accent2),0 0 12px var(--accent1);
+  animation:powAnim .75s ease forwards;z-index:9999;
+}
+@keyframes powAnim{
+  0%  {opacity:1;transform:scale(1) translateY(0)}
+  100%{opacity:0;transform:scale(2.4) translateY(-45px)}
+}
+
+/* Footer */
+footer{
+  text-align:center;padding:14px;
+  font-family:'Bangers',cursive;font-size:12px;
+  letter-spacing:1px;color:var(--text2);
+  border-top:2px solid var(--border);
+  background:var(--panel2);
+  margin-top:10px;
+}
+
+/* Responsive */
+@media(max-width:700px){
+  header,main,.controls{padding-left:16px}
+  #themeTab{display:none}
+  #themePicker{left:-290px}
+  #charWidget{width:80px}
+  .charts-grid{grid-template-columns:1fr}
+  th,td{font-size:10px;min-width:20px;height:28px}
+  .col-h{min-width:110px}
+}
+</style>
+</head>
+<body class="theme-default" id="appBody">
+
+<!-- BG CANVAS -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- CHARACTER WIDGET -->
+<div id="charWidget">
+  <div class="speech-bubble" id="speechBubble">Keep going! 🔥</div>
+  <div id="charSvg"></div>
+</div>
+
+<!-- THEME PICKER -->
+<div id="themeTab" onclick="togglePicker()">🎨 THEMES</div>
+<div id="themePicker">
+  <div class="picker-title">
+    🎨 Pick Your Theme
+    <button class="close-picker" onclick="togglePicker()">✕</button>
+  </div>
+  <div class="theme-grid" id="themeGrid"></div>
+</div>
+
+<!-- SAVE TOAST -->
+<div id="saveIndicator">✅ Auto-Saved!</div>
+
+<!-- PDF OVERLAY -->
+<div id="pdfOverlay">
+  <div class="pdf-box">
+    <div class="pdf-spinner"></div>
+    <h2 style="margin-top:14px">Generating PDF…</h2>
+    <p>Capturing your tracker! 💥</p>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">💥 Habit<span>ZAP!</span></div>
+  <div class="header-mid" id="monthLabel">– Select a Month –</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <button id="modeToggle" onclick="toggleMode()" title="Toggle light / dark mode">
+      <span id="modeIcon">🌙</span>
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      <span id="modeLabel">DARK</span>
+    </button>
+    <div class="credit">Created by : Anish Patil &nbsp;|&nbsp; Small Habits. Big Change.</div>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <label>📅</label>
+  <select id="selMonth">
+    <option value="0">January</option><option value="1">February</option>
+    <option value="2">March</option><option value="3">April</option>
+    <option value="4">May</option><option value="5">June</option>
+    <option value="6">July</option><option value="7">August</option>
+    <option value="8">September</option><option value="9">October</option>
+    <option value="10">November</option><option value="11">December</option>
+  </select>
+  <label>Year:</label>
+  <input type="number" id="selYear" min="2020" max="2099">
+  <button class="btn btn-y" onclick="loadMonth()">⚡ Load</button>
+  <button class="btn btn-g" onclick="manualSave()">💾 Save</button>
+  <button class="btn btn-o" onclick="exportPDF()">🖨️ Export PDF</button>
+  <button class="btn btn-r" onclick="clearMonth()">🗑️ Clear</button>
+</div>
+
+<!-- MAIN -->
+<main id="mainContent">
+  <div class="sec-title">📋 Habits Tracker</div>
+  <div class="tw" id="htw">
+    <table id="habitTable">
+      <thead id="habitHead"></thead>
+      <tbody id="habitBody"></tbody>
+      <tfoot><tr><td colspan="99" style="padding:0">
+        <div class="add-bar">
+          <input id="newHabitInput" type="text"
+                 placeholder="✏️ Type new habit name & press Enter or click +"
+                 maxlength="60" onkeydown="if(event.key==='Enter')addRow()">
+          <button class="btn btn-b" onclick="addRow()">+ Add Row</button>
+        </div>
+      </td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="sec-title">😴 Sleep Tracker</div>
+  <div class="tw">
+    <table id="sleepTable">
+      <thead id="sleepHead"></thead>
+      <tbody id="sleepBody"></tbody>
+    </table>
+  </div>
+
+  <div class="notes-box">
+    <div class="sec-title" style="font-size:14px">📝 Notes</div><br>
+    <textarea id="notesArea" placeholder="Monthly notes, reflections, wins… ✍️"
+              oninput="debouncedSave()"></textarea>
+  </div>
+
+  <div class="sec-title">📊 Progress Charts</div>
+  <div class="charts-grid" id="chartsGrid"></div>
+</main>
+
+<footer>HabitZAP! &nbsp;|&nbsp; Created by Anish Patil &nbsp;|&nbsp; Small Habits. Big Change. 💥</footer>
+
+<script>
+/* ══════════════════════════════════════════════
+   ANIME THEMES CONFIG
+══════════════════════════════════════════════ */
+const THEMES = [
+  {
+    id:'theme-default', label:'Default\nDark', emoji:'🌌',
+    char:'zenitsu-idle',
+    speech:['Focus up! 💪','You got this!','Keep the streak! 🔥'],
+    svgFn: ()=>svgDefault()
+  },
+  {
+    id:'theme-naruto', label:'Naruto\nUzumaki', emoji:'🍥',
+    char:'naruto',
+    speech:["Believe it! 💪","Dattebayo! 🔥","Never give up! 🍥","Hokage mode ON!"],
+    svgFn: ()=>svgNaruto()
+  },
+  {
+    id:'theme-demonslayer', label:'Tanjiro\nKamado', emoji:'🌊',
+    char:'tanjiro',
+    speech:["Total Concentration! 💧","Breathe & focus! 🌬️","Never yield! ⚔️","Water Breathing! 🌊"],
+    svgFn: ()=>svgTanjiro()
+  },
+  {
+    id:'theme-zenitsu', label:'Zenitsu\nAgatsuma', emoji:'⚡',
+    char:'zenitsu',
+    speech:["THUNDER CLAP! ⚡","Don't slack off!","I'll do my best!","Godspeed habits! ⚡"],
+    svgFn: ()=>svgZenitsu()
+  },
+  {
+    id:'theme-opm', label:'Saitama\nOPM', emoji:'👊',
+    char:'saitama',
+    speech:["OK.","100 habits a day!","One punch done! 👊","Serious mode. 😐"],
+    svgFn: ()=>svgSaitama()
+  },
+  {
+    id:'theme-sakura', label:'Sakura\nVibes', emoji:'🌸',
+    char:'sakura',
+    speech:["Cha! Let's go! 🌸","You're amazing! 💕","Stay cute, stay busy!","Inner Sakura: DO IT!"],
+    svgFn: ()=>svgSakura()
+  },
+  {
+    id:'theme-rem', label:'Rem\nRe:Zero', emoji:'💙',
+    char:'rem',
+    speech:["I believe in you! 💙","Subaru-kun, focus!","Every habit counts!","You can do it! 🌙"],
+    svgFn: ()=>svgRem()
+  },
+];
+
+/* ══════════════════════════════════════════════
+   SVG CHARACTERS  (hand-drawn comic style)
+══════════════════════════════════════════════ */
+function svgDefault(){return`<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+  <!-- Generic dark hero -->
+  <ellipse cx="50" cy="40" rx="22" ry="24" fill="#1a1a3a" stroke="#7c7cff" stroke-width="2"/>
+  <circle cx="43" cy="36" r="4" fill="#7c7cff" opacity=".9"/>
+  <circle cx="57" cy="36" r="4" fill="#7c7cff" opacity=".9"/>
+  <path d="M42 48 Q50 55 58 48" stroke="#7c7cff" stroke-width="1.5" fill="none"/>
+  <rect x="28" y="62" width="44" height="48" rx="8" fill="#12122a" stroke="#7c7cff" stroke-width="2"/>
+  <line x1="50" y1="62" x2="50" y2="110" stroke="#7c7cff" stroke-width="1" opacity=".5"/>
+  <path d="M28 80 L10 95 M72 80 L90 95" stroke="#7c7cff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M35 110 L30 130 M65 110 L70 130" stroke="#7c7cff" stroke-width="3" stroke-linecap="round"/>
+  <!-- glow lines -->
+  <circle cx="50" cy="40" r="26" fill="none" stroke="#7c7cff" stroke-width=".5" opacity=".3"/>
+</svg>`}
+
+function svgNaruto(){return`<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+  <!-- Spiky blond hair -->
+  <path d="M28 38 L22 15 L32 28 L30 10 L40 26 L42 8 L50 24 L58 8 L60 26 L70 10 L68 28 L78 15 L72 38" fill="#FFD700" stroke="#cc8800" stroke-width="1.5"/>
+  <!-- Head -->
+  <ellipse cx="50" cy="44" rx="22" ry="22" fill="#FDBF7A" stroke="#cc7733" stroke-width="2"/>
+  <!-- whisker marks -->
+  <line x1="30" y1="42" x2="42" y2="44" stroke="#cc6633" stroke-width="1.2"/>
+  <line x1="30" y1="46" x2="42" y2="46" stroke="#cc6633" stroke-width="1.2"/>
+  <line x1="58" y1="44" x2="70" y2="42" stroke="#cc6633" stroke-width="1.2"/>
+  <line x1="58" y1="46" x2="70" y2="46" stroke="#cc6633" stroke-width="1.2"/>
+  <!-- eyes -->
+  <ellipse cx="43" cy="42" rx="4" ry="4.5" fill="#0066cc"/>
+  <ellipse cx="57" cy="42" rx="4" ry="4.5" fill="#0066cc"/>
+  <circle cx="44" cy="41" r="1.5" fill="#000"/>
+  <circle cx="58" cy="41" r="1.5" fill="#000"/>
+  <!-- smile -->
+  <path d="M43 52 Q50 58 57 52" stroke="#cc6633" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- headband -->
+  <rect x="28" y="32" width="44" height="8" rx="2" fill="#4488cc" stroke="#224466" stroke-width="1"/>
+  <rect x="44" y="33" width="12" height="6" rx="1" fill="#88aacc"/>
+  <line x1="50" y1="33" x2="50" y2="39" stroke="#224466" stroke-width=".8"/>
+  <line x1="47" y1="36" x2="53" y2="36" stroke="#224466" stroke-width=".8"/>
+  <!-- orange jacket -->
+  <rect x="28" y="66" width="44" height="52" rx="8" fill="#FF6600" stroke="#cc3300" stroke-width="2"/>
+  <rect x="42" y="66" width="16" height="52" fill="#000" opacity=".2" rx="2"/>
+  <!-- arms -->
+  <path d="M28 75 L8 90 Q6 95 10 97 L28 88" fill="#FF6600" stroke="#cc3300" stroke-width="1.5"/>
+  <path d="M72 75 L92 90 Q94 95 90 97 L72 88" fill="#FF6600" stroke="#cc3300" stroke-width="1.5"/>
+  <!-- legs -->
+  <rect x="33" y="115" width="14" height="25" rx="4" fill="#0033aa" stroke="#001166" stroke-width="1.5"/>
+  <rect x="53" y="115" width="14" height="25" rx="4" fill="#0033aa" stroke="#001166" stroke-width="1.5"/>
+  <!-- glow -->
+  <ellipse cx="50" cy="44" rx="26" ry="26" fill="none" stroke="#FFD700" stroke-width=".6" opacity=".4"/>
+</svg>`}
+
+function svgTanjiro(){return`<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+  <!-- dark hair -->
+  <ellipse cx="50" cy="35" rx="24" ry="20" fill="#1a0a0a" stroke="#330000" stroke-width="1.5"/>
+  <path d="M26 30 Q20 15 30 8 Q38 18 36 30" fill="#1a0a0a"/>
+  <!-- head -->
+  <ellipse cx="50" cy="46" rx="21" ry="22" fill="#FDBF7A" stroke="#cc7733" stroke-width="2"/>
+  <!-- forehead scar -->
+  <path d="M42 30 Q48 28 54 32" stroke="#cc2200" stroke-width="2" fill="none"/>
+  <!-- eyes -->
+  <ellipse cx="43" cy="44" rx="4" ry="4" fill="#8B0000"/>
+  <ellipse cx="57" cy="44" rx="4" ry="4" fill="#8B0000"/>
+  <circle cx="44" cy="43" r="1.5" fill="#000"/>
+  <circle cx="58" cy="43" r="1.5" fill="#000"/>
+  <!-- earring -->
+  <ellipse cx="28" cy="50" rx="3" ry="5" fill="#222" stroke="#009900" stroke-width="1"/>
+  <ellipse cx="72" cy="50" rx="3" ry="5" fill="#222" stroke="#cc0000" stroke-width="1"/>
+  <!-- hanafuda earrings detail -->
+  <circle cx="28" cy="47" r="2" fill="#009900" opacity=".8"/>
+  <circle cx="72" cy="47" r="2" fill="#cc0000" opacity=".8"/>
+  <!-- smile -->
+  <path d="M44 56 Q50 61 56 56" stroke="#cc6633" stroke-width="1.5" fill="none"/>
+  <!-- checkered haori -->
+  <rect x="27" y="68" width="46" height="54" rx="8" fill="#00aa44" stroke="#005522" stroke-width="2"/>
+  <!-- checker pattern -->
+  <rect x="27" y="68" width="12" height="12" fill="#000" opacity=".4"/>
+  <rect x="39" y="68" width="12" height="12" fill="#000" opacity=".0"/>
+  <rect x="51" y="68" width="12" height="12" fill="#000" opacity=".4"/>
+  <rect x="63" y="68" width="10" height="12" fill="#000" opacity=".0"/>
+  <rect x="27" y="80" width="12" height="12" fill="#000" opacity=".0"/>
+  <rect x="39" y="80" width="12" height="12" fill="#000" opacity=".4"/>
+  <rect x="51" y="80" width="12" height="12" fill="#000" opacity=".0"/>
+  <rect x="63" y="80" width="10" height="12" fill="#000" opacity=".4"/>
+  <!-- sword -->
+  <rect x="68" y="60" width="4" height="60" rx="2" fill="#222" stroke="#444" stroke-width="1"/>
+  <rect x="66" y="58" width="8" height="6" rx="1" fill="#aaa" stroke="#888" stroke-width="1"/>
+  <!-- arms -->
+  <path d="M27 76 L8 92 Q7 97 11 98 L27 88" fill="#00aa44" stroke="#005522" stroke-width="1.5"/>
+  <!-- legs -->
+  <rect x="32" y="118" width="14" height="24" rx="4" fill="#222" stroke="#111" stroke-width="1.5"/>
+  <rect x="54" y="118" width="14" height="24" rx="4" fill="#222" stroke="#111" stroke-width="1.5"/>
+  <!-- water glow -->
+  <ellipse cx="50" cy="90" rx="48" ry="10" fill="none" stroke="#00aaff" stroke-width=".5" opacity=".3"/>
+</svg>`}
+
+function svgZenitsu(){return`<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+  <!-- yellow spiky hair -->
+  <path d="M26 40 L18 12 L30 26 L28 8 L40 24 L44 10 L50 22 L56 10 L60 24 L72 8 L70 26 L82 12 L74 40" fill="#FFD700" stroke="#cc8800" stroke-width="1.5"/>
+  <!-- head -->
+  <ellipse cx="50" cy="48" rx="22" ry="22" fill="#FDBF7A" stroke="#cc7733" stroke-width="2"/>
+  <!-- eyes (terrified) -->
+  <ellipse cx="43" cy="46" rx="5" ry="6" fill="#fff"/>
+  <ellipse cx="57" cy="46" rx="5" ry="6" fill="#fff"/>
+  <circle cx="43" cy="48" r="3" fill="#8B6914"/>
+  <circle cx="57" cy="48" r="3" fill="#8B6914"/>
+  <circle cx="44" cy="47" r="1.2" fill="#000"/>
+  <circle cx="58" cy="47" r="1.2" fill="#000"/>
+  <!-- worried brows -->
+  <path d="M38 39 Q43 36 47 40" stroke="#664400" stroke-width="1.5" fill="none"/>
+  <path d="M53 40 Q57 36 62 39" stroke="#664400" stroke-width="1.5" fill="none"/>
+  <!-- mouth open scared -->
+  <ellipse cx="50" cy="58" rx="5" ry="4" fill="#cc4444"/>
+  <!-- thunder haori -->
+  <rect x="27" y="70" width="46" height="52" rx="8" fill="#FFD700" stroke="#cc8800" stroke-width="2"/>
+  <!-- triangle pattern -->
+  <polygon points="27,70 38,80 27,90" fill="#FF6600" opacity=".6"/>
+  <polygon points="38,70 49,80 38,90" fill="#FF6600" opacity=".6"/>
+  <polygon points="49,70 60,80 49,90" fill="#FF6600" opacity=".6"/>
+  <polygon points="60,70 71,80 60,90" fill="#FF6600" opacity=".6"/>
+  <!-- lightning bolt -->
+  <path d="M55 72 L48 88 L54 88 L47 106" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- arms -->
+  <path d="M27 78 L7 90 Q5 95 9 97 L27 88" fill="#FFD700" stroke="#cc8800" stroke-width="1.5"/>
+  <path d="M73 78 L93 90 Q95 95 91 97 L73 88" fill="#FFD700" stroke="#cc8800" stroke-width="1.5"/>
+  <!-- legs -->
+  <rect x="32" y="119" width="14" height="23" rx="4" fill="#444" stroke="#222" stroke-width="1.5"/>
+  <rect x="54" y="119" width="14" height="23" rx="4" fill="#444" stroke="#222" stroke-width="1.5"/>
+  <!-- lightning glow -->
+  <ellipse cx="50" cy="90" rx="50" ry="12" fill="none" stroke="#ffff00" stroke-width=".5" opacity=".5"/>
+</svg>`}
+
+function svgSaitama(){return`<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+  <!-- bald head -->
+  <ellipse cx="50" cy="42" rx="24" ry="24" fill="#FDBF7A" stroke="#cc7733" stroke-width="2"/>
+  <!-- eyes (dead inside) -->
+  <line x1="38" y1="41" x2="48" y2="41" stroke="#333" stroke-width="2"/>
+  <line x1="52" y1="41" x2="62" y2="41" stroke="#333" stroke-width="2"/>
+  <!-- flat mouth -->
+  <line x1="42" y1="52" x2="58" y2="52" stroke="#aa5533" stroke-width="1.5"/>
+  <!-- yellow suit -->
+  <rect x="26" y="66" width="48" height="54" rx="8" fill="#FFD700" stroke="#cc8800" stroke-width="2"/>
+  <!-- white belt -->
+  <rect x="26" y="100" width="48" height="8" fill="#fff" stroke="#ddd" stroke-width="1"/>
+  <!-- gloves -->
+  <path d="M26 74 L5 88 Q3 94 8 96 L26 85" fill="#ee0000" stroke="#cc0000" stroke-width="1.5"/>
+  <path d="M74 74 L95 88 Q97 94 92 96 L74 85" fill="#ee0000" stroke="#cc0000" stroke-width="1.5"/>
+  <!-- cape -->
+  <path d="M26 66 Q10 85 14 115 L26 108" fill="#fff" stroke="#ddd" stroke-width="1.5" opacity=".9"/>
+  <!-- boots -->
+  <rect x="31" y="117" width="15" height="25" rx="5" fill="#ee0000" stroke="#cc0000" stroke-width="1.5"/>
+  <rect x="54" y="117" width="15" height="25" rx="5" fill="#ee0000" stroke="#cc0000" stroke-width="1.5"/>
+  <!-- power glow -->
+  <circle cx="50" cy="42" r="28" fill="none" stroke="#ccaaff" stroke-width=".8" opacity=".5"/>
+  <circle cx="50" cy="42" r="34" fill="none" stroke="#ccaaff" stroke-width=".4" opacity=".3"/>
+</svg>`}
+
+function svgSakura(){return`<svg viewBox="0 0 100 145" xmlns="http://www.w3.org/2000/svg">
+  <!-- pink hair -->
+  <path d="M28 42 Q22 15 35 8 Q44 20 44 40" fill="#ff88aa" stroke="#cc4477" stroke-width="1.5"/>
+  <path d="M72 42 Q78 15 65 8 Q56 20 56 40" fill="#ff88aa" stroke="#cc4477" stroke-width="1.5"/>
+  <ellipse cx="50" cy="28" rx="24" ry="20" fill="#ff88aa" stroke="#cc4477" stroke-width="1.5"/>
+  <!-- head -->
+  <ellipse cx="50" cy="48" rx="21" ry="22" fill="#FFDDE8" stroke="#ffaabb" stroke-width="2"/>
+  <!-- forehead mark -->
+  <ellipse cx="50" cy="34" rx="6" ry="5" fill="#cc0066" opacity=".7"/>
+  <!-- eyes (big sparkly) -->
+  <ellipse cx="42" cy="47" rx="6" ry="6.5" fill="#fff"/>
+  <ellipse cx="58" cy="47" rx="6" ry="6.5" fill="#fff"/>
+  <circle cx="42" cy="48" r="4" fill="#22aa44"/>
+  <circle cx="58" cy="48" r="4" fill="#22aa44"/>
+  <circle cx="43" cy="46" r="1.5" fill="#000"/>
+  <circle cx="59" cy="46" r="1.5" fill="#000"/>
+  <circle cx="44" cy="45" r=".8" fill="#fff"/>
+  <circle cx="60" cy="45" r=".8" fill="#fff"/>
+  <!-- lashes -->
+  <path d="M36 43 L34 40 M38 42 L37 39 M40 42 L40 39" stroke="#333" stroke-width=".8"/>
+  <path d="M52 43 L50 40 M54 42 L53 39 M56 42 L56 39" stroke="#333" stroke-width=".8"/>
+  <!-- smile -->
+  <path d="M43 57 Q50 63 57 57" stroke="#ff4488" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- red dress -->
+  <rect x="28" y="70" width="44" height="52" rx="8" fill="#cc0033" stroke="#880022" stroke-width="2"/>
+  <!-- white inner shirt -->
+  <ellipse cx="50" cy="72" rx="10" ry="8" fill="#fff" stroke="#eee" stroke-width="1"/>
+  <!-- cherry blossom deco -->
+  <circle cx="36" cy="85" r="4" fill="#ff88aa" opacity=".8"/>
+  <circle cx="34" cy="81" r="3" fill="#ff88aa" opacity=".7"/>
+  <circle cx="38" cy="81" r="3" fill="#ff88aa" opacity=".7"/>
+  <!-- arms -->
+  <path d="M28 78 L10 92 Q8 97 12 99 L28 90" fill="#FFDDE8" stroke="#ffaabb" stroke-width="1.5"/>
+  <path d="M72 78 L90 92 Q92 97 88 99 L72 90" fill="#cc0033" stroke="#880022" stroke-width="1.5"/>
+  <!-- legs -->
+  <rect x="33" y="119" width="13" height="28" rx="5" fill="#222" stroke="#111" stroke-width="1.5"/>
+  <rect x="54" y="119" width="13" height="28" rx="5" fill="#222" stroke="#111" stroke-width="1.5"/>
+  <!-- pink boots -->
+  <rect x="31" y="135" width="17" height="10" rx="4" fill="#ff88aa" stroke="#cc4477" stroke-width="1.5"/>
+  <rect x="52" y="135" width="17" height="10" rx="4" fill="#ff88aa" stroke="#cc4477" stroke-width="1.5"/>
+  <!-- sakura petals floating -->
+  <ellipse cx="20" cy="30" rx="4" ry="2.5" fill="#ffaabb" opacity=".7" transform="rotate(-30 20 30)"/>
+  <ellipse cx="80" cy="25" rx="3.5" ry="2" fill="#ffaabb" opacity=".6" transform="rotate(20 80 25)"/>
+  <ellipse cx="15" cy="70" rx="3" ry="2" fill="#ffaabb" opacity=".5" transform="rotate(-15 15 70)"/>
+</svg>`}
+
+function svgRem(){return`<svg viewBox="0 0 100 145" xmlns="http://www.w3.org/2000/svg">
+  <!-- blue hair with hair ornament -->
+  <ellipse cx="50" cy="28" rx="25" ry="22" fill="#1a66cc" stroke="#0044aa" stroke-width="1.5"/>
+  <path d="M25 38 Q18 20 28 10 Q36 22 34 40" fill="#1a66cc" stroke="#0044aa" stroke-width="1.5"/>
+  <!-- hair ornament -->
+  <circle cx="34" cy="24" r="5" fill="#fff" stroke="#88aaff" stroke-width="1.5"/>
+  <circle cx="34" cy="24" r="3" fill="#4488ff"/>
+  <circle cx="34" cy="22" r="1" fill="#fff"/>
+  <!-- head -->
+  <ellipse cx="50" cy="48" rx="21" ry="22" fill="#FFDDE8" stroke="#ffaabb" stroke-width="2"/>
+  <!-- eyes (big blue) -->
+  <ellipse cx="42" cy="47" rx="6" ry="6.5" fill="#fff"/>
+  <ellipse cx="58" cy="47" rx="6" ry="6.5" fill="#fff"/>
+  <circle cx="42" cy="48" r="4.2" fill="#0055cc"/>
+  <circle cx="58" cy="48" r="4.2" fill="#0055cc"/>
+  <circle cx="43" cy="46" r="1.5" fill="#000"/>
+  <circle cx="59" cy="46" r="1.5" fill="#000"/>
+  <circle cx="44" cy="45" r=".8" fill="#fff"/>
+  <circle cx="60" cy="45" r=".8" fill="#fff"/>
+  <!-- blush -->
+  <ellipse cx="36" cy="54" rx="5" ry="2.5" fill="#ffaacc" opacity=".6"/>
+  <ellipse cx="64" cy="54" rx="5" ry="2.5" fill="#ffaacc" opacity=".6"/>
+  <!-- smile -->
+  <path d="M43 57 Q50 62 57 57" stroke="#ff88aa" stroke-width="1.5" fill="none"/>
+  <!-- maid outfit - dark blue -->
+  <rect x="28" y="70" width="44" height="52" rx="8" fill="#1a1a88" stroke="#0000aa" stroke-width="2"/>
+  <!-- white apron -->
+  <rect x="38" y="70" width="24" height="45" rx="4" fill="#fff" stroke="#ddd" stroke-width="1"/>
+  <!-- lace trim -->
+  <path d="M28 95 Q36 91 44 95 Q52 99 60 95 Q68 91 72 95" stroke="#fff" stroke-width="1.5" fill="none"/>
+  <!-- arms -->
+  <path d="M28 78 L10 90 Q8 95 12 97 L28 88" fill="#1a1a88" stroke="#0000aa" stroke-width="1.5"/>
+  <path d="M72 78 L90 90 Q92 95 88 97 L72 88" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
+  <!-- legs -->
+  <rect x="33" y="119" width="13" height="28" rx="5" fill="#222" stroke="#111" stroke-width="1.5"/>
+  <rect x="54" y="119" width="13" height="28" rx="5" fill="#222" stroke="#111" stroke-width="1.5"/>
+  <!-- blue shoes -->
+  <rect x="31" y="135" width="17" height="10" rx="4" fill="#2255cc" stroke="#0033aa" stroke-width="1.5"/>
+  <rect x="52" y="135" width="17" height="10" rx="4" fill="#2255cc" stroke="#0033aa" stroke-width="1.5"/>
+  <!-- morning star weapon hint -->
+  <circle cx="85" cy="75" r="6" fill="#1a66cc" stroke="#4488ff" stroke-width="1.5"/>
+  <line x1="85" y1="69" x2="85" y2="60" stroke="#4488ff" stroke-width="1.5"/>
+  <!-- glow -->
+  <ellipse cx="50" cy="95" rx="48" ry="8" fill="none" stroke="#4488ff" stroke-width=".5" opacity=".4"/>
+</svg>`}
+
+/* ══════════════════════════════════════════════
+   THEME PICKER UI
+══════════════════════════════════════════════ */
+let currentTheme = THEMES[0];
+
+function buildThemePicker(){
+  const grid = document.getElementById('themeGrid');
+  THEMES.forEach(t=>{
+    const btn = document.createElement('div');
+    btn.className = 'theme-btn' + (t.id===currentTheme.id?' active':'');
+    btn.dataset.id = t.id;
+    btn.innerHTML = `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">${t.svgFn().replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg>
+      <span>${t.label}</span>`;
+    btn.onclick = () => applyTheme(t);
+    grid.appendChild(btn);
+  });
+}
+
+function applyTheme(t){
+  document.getElementById('appBody').className = t.id==='theme-default' ? '' : t.id;
+  currentTheme = t;
+  document.querySelectorAll('.theme-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.id===t.id);
+  });
+  document.getElementById('charSvg').innerHTML = t.svgFn();
+  localStorage.setItem('hz_theme', t.id);
+  drawBgParticles();
+  speakChar();
+  togglePicker();
+}
+
+function togglePicker(){
+  document.getElementById('themePicker').classList.toggle('open');
+}
+
+/* ══════════════════════════════════════════════
+   CHARACTER SPEECH
+══════════════════════════════════════════════ */
+let speechTimer;
+function speakChar(){
+  const w = document.getElementById('charWidget');
+  const b = document.getElementById('speechBubble');
+  const lines = currentTheme.speech;
+  b.textContent = lines[Math.floor(Math.random()*lines.length)];
+  w.classList.add('speak');
+  clearTimeout(speechTimer);
+  speechTimer = setTimeout(()=>w.classList.remove('speak'), 2800);
+}
+
+/* ══════════════════════════════════════════════
+   BG PARTICLE CANVAS
+══════════════════════════════════════════════ */
+let particles = [];
+function drawBgParticles(){
+  const canvas = document.getElementById('bgCanvas');
+  const ctx    = canvas.getContext('2d');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  // Get accent color from CSS var
+  const accent = getComputedStyle(document.body)
+    .getPropertyValue('--border-glow').trim() || '#7c7cff';
+
+  particles = Array.from({length:60},()=>({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*2+.5,
+    vx:(Math.random()-.5)*.4,
+    vy:(Math.random()-.5)*.4,
+    a: Math.random()
+  }));
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0) p.x=canvas.width;
+      if(p.x>canvas.width) p.x=0;
+      if(p.y<0) p.y=canvas.height;
+      if(p.y>canvas.height) p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = p.a*.6;
+      ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+window.addEventListener('resize',()=>{
+  const c=document.getElementById('bgCanvas');
+  c.width=window.innerWidth; c.height=window.innerHeight;
+});
+
+/* ══════════════════════════════════════════════
+   CONSTANTS & STATE
+══════════════════════════════════════════════ */
+const FIXED   = 10;
+const MONTHS  = ["January","February","March","April","May","June",
+                 "July","August","September","October","November","December"];
+const SLEEP_L = [9,8,7,6,5];
+const COLORS  = ['#FFB800','#FF4400','#2D6BFF','#2DBF6A','#FF7A1A',
+                 '#ff00aa','#00ddff','#ccaaff','#ff66bb','#ffff00',
+                 '#00ffcc','#ff3366','#aa00ff','#55bbff','#8BC34A'];
+
+let S = { month:0, year:2025, habits:[], sleep:{}, notes:'' };
+let charts = {};
+let saveTimer = null;
+
+/* ══════════════════════════════════════════════
+   STORAGE
+══════════════════════════════════════════════ */
+const storageKey = () => `hz_${S.year}_${S.month}`;
+
+function saveData(silent=false){
+  document.querySelectorAll('.habit-input').forEach(inp=>{
+    const i=+inp.dataset.idx;
+    if(S.habits[i]) S.habits[i].name=inp.value;
+  });
+  S.notes = document.getElementById('notesArea').value;
+  try{
+    localStorage.setItem(storageKey(), JSON.stringify({
+      habits:S.habits, sleep:S.sleep, notes:S.notes,
+      savedAt:new Date().toISOString()
+    }));
+    if(!silent) flashSaved();
+  }catch(e){ console.warn('Storage error',e); }
+}
+
+function debouncedSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>saveData(true), 700);
+}
+
+function manualSave(){
+  clearTimeout(saveTimer);
+  saveData(false);
+  pow('💾 SAVED!');
+  speakChar();
+}
+
+function flashSaved(){
+  const el=document.getElementById('saveIndicator');
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.classList.remove('show'),1800);
+}
+
+function loadData(){
+  const raw=localStorage.getItem(storageKey());
+  if(raw){
+    try{
+      const d=JSON.parse(raw);
+      S.habits=d.habits||[];
+      S.sleep=d.sleep||{};
+      S.notes=d.notes||'';
+    }catch{ initBlank(); }
+  } else { initBlank(); }
+  const fc=S.habits.filter(h=>h.fixed).length;
+  for(let i=0;i<FIXED-fc;i++) S.habits.unshift({name:'',fixed:true,checks:{}});
+}
+
+function initBlank(){
+  S.habits=Array.from({length:FIXED},()=>({name:'',fixed:true,checks:{}}));
+  S.sleep={}; S.notes='';
+}
+
+function clearMonth(){
+  if(!confirm(`Clear all data for ${MONTHS[S.month]} ${S.year}?`)) return;
+  localStorage.removeItem(storageKey());
+  loadMonth();
+  pow('🗑️ CLEARED!');
+}
+
+const daysIn=(y,m)=>new Date(y,m+1,0).getDate();
+
+/* ══════════════════════════════════════════════
+   LOAD MONTH
+══════════════════════════════════════════════ */
+function loadMonth(){
+  S.month=+document.getElementById('selMonth').value;
+  S.year=+document.getElementById('selYear').value;
+  document.getElementById('monthLabel').textContent=`${MONTHS[S.month]} ${S.year}`;
+  loadData();
+  document.getElementById('notesArea').value=S.notes;
+  renderHabits(); renderSleep(); renderCharts();
+}
+
+/* ══════════════════════════════════════════════
+   HABITS TABLE
+══════════════════════════════════════════════ */
+function renderHabits(){
+  const days=daysIn(S.year,S.month);
+  let h=`<tr><th class="rnum">#</th><th class="col-h">HABITS / DAYS</th>`;
+  for(let d=1;d<=days;d++) h+=`<th>${d}</th>`;
+  h+=`<th class="streak-td">🔥</th></tr>`;
+  document.getElementById('habitHead').innerHTML=h;
+  const body=document.getElementById('habitBody');
+  body.innerHTML='';
+  S.habits.forEach((hb,i)=>body.appendChild(makeRow(hb,i,days)));
+}
+
+function makeRow(hb,idx,days){
+  const tr=document.createElement('tr');
+  tr.className=hb.fixed?'row-fixed':'row-extra';
+  tr.dataset.idx=idx;
+
+  const rn=document.createElement('td'); rn.className='rnum'; rn.textContent=idx+1;
+  tr.appendChild(rn);
+
+  const nc=document.createElement('td'); nc.className='col-h';
+  const inp=document.createElement('input');
+  inp.type='text'; inp.className='habit-input'; inp.dataset.idx=idx;
+  inp.value=hb.name;
+  inp.placeholder=hb.fixed?`Habit ${idx+1}…`:'Custom habit…';
+  inp.maxLength=60;
+  inp.addEventListener('input',()=>{ S.habits[idx].name=inp.value; debouncedSave(); });
+  inp.addEventListener('change',()=>renderCharts());
+  nc.appendChild(inp);
+
+  if(!hb.fixed){
+    const db=document.createElement('button');
+    db.className='del-btn'; db.title='Delete'; db.textContent='✕';
+    db.onclick=()=>{ S.habits.splice(idx,1); renderHabits(); renderCharts(); debouncedSave(); };
+    nc.appendChild(db);
+  }
+  tr.appendChild(nc);
+
+  for(let d=1;d<=days;d++){
+    const td=document.createElement('td'); td.className='cbc';
+    const id=`c_${idx}_${d}`;
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.id=id; cb.checked=!!hb.checks[d];
+    cb.addEventListener('change',()=>{
+      S.habits[idx].checks[d]=cb.checked;
+      updateStreak(tr,idx,days); renderCharts(); debouncedSave();
+      if(cb.checked){
+        pow(['✅ POW!','🎉 BOOM!','⚡ ZAP!','💥 YES!','🔥 NICE!'][Math.floor(Math.random()*5)]);
+        if(Math.random()>.6) speakChar();
+      }
+    });
+    const lbl=document.createElement('label'); lbl.htmlFor=id;
+    td.appendChild(cb); td.appendChild(lbl);
+    tr.appendChild(td);
+  }
+
+  const st=document.createElement('td'); st.className='streak-td'; st.dataset.sc='1';
+  st.textContent=calcStreak(hb,days)+'🔥';
+  tr.appendChild(st);
+  return tr;
+}
+
+function calcStreak(hb,days){ let s=0; for(let d=days;d>=1;d--){ if(hb.checks[d]) s++; else break; } return s; }
+function updateStreak(tr,idx,days){ const c=tr.querySelector('[data-sc]'); if(c) c.textContent=calcStreak(S.habits[idx],days)+'🔥'; }
+
+function addRow(){
+  const inp=document.getElementById('newHabitInput');
+  S.habits.push({name:inp.value.trim(),fixed:false,checks:{}});
+  inp.value='';
+  renderHabits(); renderCharts(); debouncedSave();
+  document.getElementById('htw').scrollIntoView({behavior:'smooth',block:'end'});
+}
+
+/* ══════════════════════════════════════════════
+   SLEEP TABLE
+══════════════════════════════════════════════ */
+function renderSleep(){
+  const days=daysIn(S.year,S.month);
+  let h=`<tr><th class="col-h">Sleep</th>`;
+  for(let d=1;d<=days;d++) h+=`<th>${d}</th>`;
+  h+=`</tr>`;
+  document.getElementById('sleepHead').innerHTML=h;
+  const body=document.getElementById('sleepBody'); body.innerHTML='';
+  SLEEP_L.forEach(hrs=>{
+    const tr=document.createElement('tr');
+    const th=document.createElement('td'); th.className='col-h'; th.style.fontWeight='700';
+    th.textContent=`${hrs} hrs`; tr.appendChild(th);
+    for(let d=1;d<=days;d++){
+      const td=document.createElement('td');
+      const dot=document.createElement('div');
+      dot.className='sdot'+(S.sleep[d]===hrs?' on':'');
+      dot.onclick=()=>{ S.sleep[d]=S.sleep[d]===hrs?undefined:hrs; renderSleep(); renderCharts(); debouncedSave(); };
+      td.appendChild(dot); tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  });
+}
+
+/* ══════════════════════════════════════════════
+   CHARTS
+══════════════════════════════════════════════ */
+function getAccent(){ return getComputedStyle(document.body).getPropertyValue('--accent1').trim()||'#FFE033'; }
+function getBorderColor(){ return getComputedStyle(document.body).getPropertyValue('--border').trim()||'#4a4a8a'; }
+function getTextColor(){ return getComputedStyle(document.body).getPropertyValue('--text2').trim()||'#a0a0cc'; }
+function getCardColor(){ return getComputedStyle(document.body).getPropertyValue('--card2').trim()||'#252550'; }
+
+function renderCharts(){
+  Object.values(charts).forEach(c=>c.destroy()); charts={};
+  const grid=document.getElementById('chartsGrid'); grid.innerHTML='';
+  const days=daysIn(S.year,S.month);
+  const labels=Array.from({length:days},(_,i)=>i+1);
+  const gridCol=getBorderColor();
+  const textCol=getTextColor();
+
+  S.habits.forEach((hb,idx)=>{
+    const name=hb.name||`Habit ${idx+1}`;
+    const done=Object.values(hb.checks).filter(Boolean).length;
+    if(!done&&!hb.name) return;
+    const col=COLORS[idx%COLORS.length];
+    const pct=days?Math.round(done/days*100):0;
+    const card=document.createElement('div'); card.className='chart-card';
+    card.innerHTML=`<div class="chart-hd"><span>${esc(name)}</span><span>${done}/${days} (${pct}%)</span></div>
+      <canvas id="ch_${idx}" height="140"></canvas>`;
+    grid.appendChild(card);
+    setTimeout(()=>{
+      const ctx=document.getElementById(`ch_${idx}`); if(!ctx) return;
+      const data=labels.map(d=>hb.checks[d]?1:0);
+      let c=0; const cum=data.map(v=>{c+=v;return c});
+      charts[idx]=new Chart(ctx,{
+        data:{labels,datasets:[
+          {type:'bar',data,
+           backgroundColor:data.map(v=>v?col+'bb':'#ffffff18'),
+           borderColor:data.map(v=>v?col:'#ffffff22'),
+           borderWidth:1.5,borderRadius:3},
+          {type:'line',data:cum,borderColor:col,borderWidth:2,
+           pointRadius:2,fill:false,yAxisID:'y2',tension:.4,
+           pointBackgroundColor:col}
+        ]},
+        options:{
+          responsive:true,animation:{duration:300},
+          plugins:{legend:{display:false},tooltip:{mode:'index',
+            backgroundColor:'rgba(0,0,0,.8)',titleColor:col,bodyColor:'#fff'}},
+          scales:{
+            y:{min:0,max:1,ticks:{stepSize:1,color:textCol,font:{family:'Comic Neue'}},grid:{color:gridCol+'44'}},
+            y2:{position:'right',min:0,max:days,ticks:{color:textCol,font:{family:'Comic Neue'}},grid:{display:false}},
+            x:{ticks:{color:textCol,font:{family:'Comic Neue',size:9}},grid:{display:false}}
+          }
+        }
+      });
+    },0);
+  });
+
+  /* Sleep line */
+  const sc=document.createElement('div'); sc.className='chart-card';
+  sc.innerHTML=`<div class="chart-hd"><span>😴 Sleep Hours</span><span>${MONTHS[S.month]}</span></div>
+    <canvas id="ch_sleep" height="140"></canvas>`;
+  grid.appendChild(sc);
+  setTimeout(()=>{
+    const ctx=document.getElementById('ch_sleep'); if(!ctx) return;
+    const accent=getAccent();
+    const data=labels.map(d=>S.sleep[d]||null);
+    charts['sleep']=new Chart(ctx,{
+      type:'line',
+      data:{labels,datasets:[{label:'Sleep hrs',data,
+        borderColor:accent,backgroundColor:accent+'22',
+        borderWidth:2.5,pointRadius:4,
+        pointBackgroundColor:accent,pointBorderColor:'#000',pointBorderWidth:1.5,
+        fill:true,tension:.35,spanGaps:true}]},
+      options:{responsive:true,animation:{duration:300},
+        plugins:{legend:{display:false}},
+        scales:{
+          y:{min:4,max:10,ticks:{stepSize:1,color:textCol,font:{family:'Comic Neue'}},grid:{color:gridCol+'44'}},
+          x:{ticks:{color:textCol,font:{family:'Comic Neue',size:9}},grid:{display:false}}
+        }
+      }
+    });
+  },0);
+
+  /* Donut */
+  const total=S.habits.reduce((s,h)=>s+Object.values(h.checks).filter(Boolean).length,0);
+  const possible=S.habits.length*days;
+  if(possible>0){
+    const pct=Math.round(total/possible*100);
+    const accent=getAccent();
+    const dc=document.createElement('div'); dc.className='chart-card';
+    dc.innerHTML=`<div class="chart-hd"><span>🏆 Overall</span><span>${pct}%</span></div>
+      <canvas id="ch_donut" height="140"></canvas>`;
+    grid.appendChild(dc);
+    setTimeout(()=>{
+      const ctx=document.getElementById('ch_donut'); if(!ctx) return;
+      charts['donut']=new Chart(ctx,{
+        type:'doughnut',
+        data:{labels:['Done','Remaining'],
+          datasets:[{data:[total,possible-total],
+            backgroundColor:[accent+'cc','#ffffff18'],
+            borderColor:[accent,'#ffffff22'],borderWidth:2}]},
+        options:{responsive:true,cutout:'65%',animation:{duration:300},
+          plugins:{legend:{labels:{color:textCol,font:{family:'Comic Neue'}}}}}
+      });
+    },0);
+  }
+
+  /* Weekly */
+  const hwData=S.habits.filter(h=>Object.values(h.checks).some(Boolean));
+  if(hwData.length>0){
+    const wc=document.createElement('div'); wc.className='chart-card';
+    const wkly=hwData.map(h=>{
+      let wk=[0,0,0,0,0];
+      for(let d=1;d<=days;d++) if(h.checks[d]) wk[Math.floor((d-1)/7)]++;
+      return wk;
+    });
+    wc.innerHTML=`<div class="chart-hd"><span>📆 Weekly Breakdown</span><span>Top Habits</span></div>
+      <canvas id="ch_weekly" height="160"></canvas>`;
+    grid.appendChild(wc);
+    setTimeout(()=>{
+      const ctx=document.getElementById('ch_weekly'); if(!ctx) return;
+      charts['weekly']=new Chart(ctx,{
+        type:'bar',
+        data:{labels:['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5'],
+          datasets:hwData.slice(0,5).map((h,i)=>({
+            label:h.name||`Habit ${i+1}`,
+            data:wkly[i],
+            backgroundColor:COLORS[i]+'99',
+            borderColor:COLORS[i],borderWidth:1.5,borderRadius:3,
+          }))
+        },
+        options:{responsive:true,animation:{duration:300},
+          plugins:{legend:{labels:{color:textCol,font:{family:'Comic Neue',size:10}}}},
+          scales:{
+            y:{min:0,ticks:{stepSize:1,color:textCol,font:{family:'Comic Neue'}},grid:{color:gridCol+'44'}},
+            x:{ticks:{color:textCol,font:{family:'Comic Neue',size:9}},grid:{display:false}}
+          }
+        }
+      });
+    },0);
+  }
+}
+
+/* ══════════════════════════════════════════════
+   PDF EXPORT  (html2canvas + jsPDF)
+══════════════════════════════════════════════ */
+async function exportPDF(){
+  saveData(true);
+  const overlay=document.getElementById('pdfOverlay');
+  overlay.classList.add('show');
+  // Hide interactive elements that don't belong in PDF
+  const hide=['#themeTab','#themePicker','#charWidget','#saveIndicator','#pdfOverlay','.del-btn','.add-bar'];
+  const hidden=[]; hide.forEach(sel=>{
+    document.querySelectorAll(sel).forEach(el=>{ hidden.push([el,el.style.display]); el.style.display='none'; });
+  });
+  await new Promise(r=>setTimeout(r,200));
+  try{
+    const { jsPDF } = window.jspdf;
+    const el=document.getElementById('mainContent');
+    const canvas=await html2canvas(el,{
+      scale:1.6, useCORS:true, logging:false,
+      backgroundColor: getComputedStyle(document.body).getPropertyValue('--bg1').trim()||'#0d0d1a',
+      onclone:(doc)=>{
+        // Ensure canvases render properly in clone
+        doc.querySelectorAll('canvas').forEach(c=>{ c.style.width='100%'; });
+      }
+    });
+    const imgData=canvas.toDataURL('image/jpeg',0.92);
+    const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    const pW=pdf.internal.pageSize.getWidth();
+    const pH=pdf.internal.pageSize.getHeight();
+    const imgH=(canvas.height*pW)/canvas.width;
+    let posY=0, page=0;
+    while(posY<imgH){
+      if(page>0) pdf.addPage();
+      pdf.addImage(imgData,'JPEG',0,-(posY),pW,imgH);
+      posY+=pH; page++;
+    }
+    // Header on each page
+    pdf.setPage(1);
+    pdf.setFontSize(8); pdf.setTextColor(180,180,180);
+    pdf.text(`HabitZAP! | ${MONTHS[S.month]} ${S.year} | Created by Anish Patil`,4,4);
+    pdf.save(`HabitZAP_${MONTHS[S.month]}_${S.year}.pdf`);
+  } catch(e){
+    alert('PDF export failed: '+e.message);
+    console.error(e);
+  } finally {
+    hidden.forEach(([el,d])=>el.style.display=d);
+    overlay.classList.remove('show');
+  }
+}
+
+/* ══════════════════════════════════════════════
+   POW EFFECT
+══════════════════════════════════════════════ */
+function pow(text){
+  const el=document.createElement('div');
+  el.className='pow'; el.textContent=text;
+  el.style.left=(Math.random()*55+20)+'%';
+  el.style.top=(Math.random()*30+20)+'%';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),850);
+}
+
+/* ══════════════════════════════════════════════
+   ESCAPE
+══════════════════════════════════════════════ */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ══════════════════════════════════════════════
+   DARK / LIGHT MODE TOGGLE
+══════════════════════════════════════════════ */
+let isLightMode = false;
+
+function toggleMode(){
+  isLightMode = !isLightMode;
+  applyMode();
+  localStorage.setItem('hz_lightmode', isLightMode ? '1' : '0');
+  drawBgParticles();        // refresh particle colour for new mode
+}
+
+function applyMode(){
+  const body = document.getElementById('appBody');
+  const icon  = document.getElementById('modeIcon');
+  const label = document.getElementById('modeLabel');
+  if(isLightMode){
+    body.classList.add('light-mode');
+    icon.textContent  = '☀️';
+    label.textContent = 'LIGHT';
+  } else {
+    body.classList.remove('light-mode');
+    icon.textContent  = '🌙';
+    label.textContent = 'DARK';
+  }
+}
+
+/* ══════════════════════════════════════════════
+   AUTO-SAVE on unload
+══════════════════════════════════════════════ */
+window.addEventListener('beforeunload',()=>saveData(true));
+
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded',()=>{
+  const now=new Date();
+  document.getElementById('selMonth').value=now.getMonth();
+  document.getElementById('selYear').value=now.getFullYear();
+
+  // Restore saved theme
+  const savedTheme=localStorage.getItem('hz_theme');
+  const t=THEMES.find(t=>t.id===savedTheme)||THEMES[0];
+  currentTheme=t;
+  document.getElementById('appBody').className=t.id==='theme-default'?'':t.id;
+
+  buildThemePicker();
+  document.getElementById('charSvg').innerHTML=t.svgFn();
+
+  // Restore light/dark mode preference
+  isLightMode = localStorage.getItem('hz_lightmode') === '1';
+  applyMode();
+
+  drawBgParticles();
+  loadMonth();
+
+  // Speak on random habit checks
+  setTimeout(()=>speakChar(),2000);
+});
+</script>
+</body>
+</html>
